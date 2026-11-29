@@ -1,6 +1,8 @@
 # Awesome Document OCR [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) ![Last Updated](https://img.shields.io/github/last-commit/k-arvanitis/awesome-document-ocr)
 
 > A curated list of modern OCR and document understanding systems — from classical baselines to VLM-powered pipelines, with a focus on RAG-ready structured output.
+>
+> Last verified: November 2026 (licenses, parameter counts, and links checked against model cards and repos).
 
 ## Contents
 
@@ -32,7 +34,7 @@ OCR is no longer just text extraction. It is evolving into **Document Intelligen
 
 - Classical OCR extracts characters. VLM OCR *understands* documents.
 - Individual models matter less than the pipeline around them.
-- The winning stack in 2025+: **VLM OCR → structured parsing → table extraction → RAG-ready output**.
+- The winning stack in 2026: **VLM OCR → structured parsing → table extraction → RAG-ready output**.
 
 ---
 
@@ -81,15 +83,15 @@ RAG System             ← vector store, retrieval, generation
 
 | Field | Detail |
 |---|---|
-| **GitHub** | [github.com/THUDM/GLM-4](https://github.com/THUDM/GLM-4) |
-| **Model (HF)** | [huggingface.co/THUDM/glm-4v-9b](https://huggingface.co/THUDM/glm-4v-9b) |
+| **GitHub** | [github.com/zai-org/GLM-OCR](https://github.com/zai-org/GLM-OCR) |
+| **Model (HF)** | [huggingface.co/zai-org/GLM-OCR](https://huggingface.co/zai-org/GLM-OCR) |
 | **Type** | VLM OCR |
-| **License** | Open Weights |
-| **Output** | Markdown, structured text |
+| **License** | Open Source (MIT weights, Apache 2.0 code) |
+| **Output** | Markdown, JSON |
 
-**Description:** OCR capability built into the GLM-4V vision-language model from Tsinghua University. Handles complex Chinese and English document layouts natively.
+**Description:** 0.9B-parameter document-parsing VLM from Z.ai (Zhipu AI), released in early 2026. Served with vLLM or SGLang, also available through a hosted API and the `glmocr` Python SDK. [Technical report](https://arxiv.org/abs/2603.10910).
 
-**Strengths:** Multilingual, layout-aware, handles dense academic and business documents.
+**Strengths:** Small footprint, reports 94.6 on OmniDocBench v1.5 (self-reported), permissive license.
 
 ---
 
@@ -97,14 +99,15 @@ RAG System             ← vector store, retrieval, generation
 
 | Field | Detail |
 |---|---|
-| **Link** | [qianfan.cloud.baidu.com](https://qianfan.cloud.baidu.com) |
-| **Type** | VLM OCR / API |
-| **License** | Closed / API |
+| **Model (HF)** | [huggingface.co/baidu/Qianfan-OCR](https://huggingface.co/baidu/Qianfan-OCR) |
+| **Hosted API** | [qianfan.cloud.baidu.com](https://qianfan.cloud.baidu.com) |
+| **Type** | VLM OCR |
+| **License** | Open Weights (Apache 2.0); hosted API is closed |
 | **Output** | Structured JSON, text |
 
-**Description:** Baidu's enterprise-grade document OCR service backed by large vision-language models. Strong on scanned documents and complex form layouts.
+**Description:** Baidu's 4.7B-parameter document-understanding VLM, released March 2026 with open weights. Listed on the OmniDocBench leaderboard.
 
-**Strengths:** High accuracy on forms, tables, stamps, handwritten text at scale.
+**Strengths:** Forms, tables, and scanned documents; self-hostable or available via Baidu's API.
 
 ---
 
@@ -121,20 +124,40 @@ RAG System             ← vector store, retrieval, generation
 
 **Strengths:** Small footprint, fast, strong on mixed-layout documents, self-hostable.
 
+**Update:** [LightOnOCR-3](https://huggingface.co/lightonai/LightOnOCR-3-0.8B) (0.85B and 4.5B variants, Apache 2.0) followed in October 2026.
+
 ---
 
 ### dots.ocr
 
 | Field | Detail |
 |---|---|
-| **Link** | [github.com/rednote-hilab/dots.ocr](https://github.com/rednote-hilab/dots.ocr) |
+| **Link** | [github.com/studio-dots-ai/dots.ocr](https://github.com/studio-dots-ai/dots.ocr) |
 | **Type** | VLM OCR |
-| **License** | Open Weights |
+| **License** | Open Source (MIT) |
 | **Output** | Markdown, structured text |
 
-**Description:** Full vision-language model from RedNote that unifies layout detection, text recognition, and reading order into a single model. Not a wrapper — a purpose-built multilingual document parsing VLM.
+**Description:** Full 3B-parameter vision-language model from RedNote that unifies layout detection, text recognition, and reading order into a single model. Not a wrapper — a purpose-built multilingual document parsing VLM.
 
 **Strengths:** End-to-end document parsing (tables, formulas, complex layouts) in one model, multilingual, no separate OCR engine required.
+
+**Update:** [dots.mocr](https://github.com/studio-dots-ai/dots.mocr) (MIT, 3B) extends it to multimodal parsing beyond documents.
+
+---
+
+### Chandra OCR 2
+
+| Field | Detail |
+|---|---|
+| **Link** | [github.com/datalab-to/chandra](https://github.com/datalab-to/chandra) |
+| **Model (HF)** | [huggingface.co/datalab-to/chandra-ocr-2](https://huggingface.co/datalab-to/chandra-ocr-2) |
+| **Type** | VLM OCR |
+| **License** | Open Source code (Apache 2.0); weights modified OpenRAIL-M (free for research, personal use, and startups under $2M funding/revenue) |
+| **Output** | Markdown, HTML, JSON with layout |
+
+**Description:** Datalab's 5B-parameter document OCR model (Chandra 2, March 2026). Runs locally via HuggingFace or against a vLLM server; supports 90+ languages.
+
+**Strengths:** Handwriting, forms with checkboxes, math, and tables. Reports 85.8 on olmOCR-Bench (self-reported).
 
 ---
 
@@ -208,7 +231,7 @@ RAG System             ← vector store, retrieval, generation
 
 | Field | Detail |
 |---|---|
-| **Link** | [github.com/DS4SD/docling](https://github.com/DS4SD/docling) |
+| **Link** | [github.com/docling-project/docling](https://github.com/docling-project/docling) |
 | **Type** | Document Parser |
 | **License** | Open Source (MIT) |
 | **Output** | Markdown, JSON, DoclingDocument |
@@ -216,6 +239,21 @@ RAG System             ← vector store, retrieval, generation
 **Description:** IBM Research's document conversion library. Parses PDFs, DOCX, PPTX into structured representations with layout understanding, table detection, and reading order correction.
 
 **Strengths:** Production-grade, integrates with LangChain and LlamaIndex, excellent table and figure handling, fast batch processing.
+
+---
+
+### Granite-Docling
+
+| Field | Detail |
+|---|---|
+| **Model (HF)** | [huggingface.co/ibm-granite/granite-docling-258M](https://huggingface.co/ibm-granite/granite-docling-258M) |
+| **Type** | Document Conversion VLM |
+| **License** | Open Weights (Apache 2.0) |
+| **Output** | DocTags (converts to Markdown, JSON via Docling) |
+
+**Description:** IBM's 258M-parameter VLM for end-to-end document conversion, released September 2025. Intended to run inside the Docling framework.
+
+**Strengths:** Very small, runs on modest hardware, handles layout, tables, code, and equations in one pass.
 
 ---
 
@@ -238,9 +276,9 @@ RAG System             ← vector store, retrieval, generation
 
 | Field | Detail |
 |---|---|
-| **Link** | [github.com/VikParuchuri/marker](https://github.com/VikParuchuri/marker) |
+| **Link** | [github.com/datalab-to/marker](https://github.com/datalab-to/marker) |
 | **Type** | Document Parser / PDF-to-Markdown |
-| **License** | Open Source (GPL-3.0) |
+| **License** | Open Source code (Apache 2.0); weights modified OpenRAIL-M |
 | **Output** | Markdown |
 
 **Description:** Converts PDFs to clean Markdown using a pipeline of specialized models for layout detection, table parsing, and formula recognition. Significantly better output quality than naive PDF text extraction.
@@ -281,7 +319,7 @@ Most OCR tools treat tables as flat text — losing row/column relationships ent
 | **License** | Open Source (MIT) |
 | **Output** | JSON (cells, rows, columns), CSV |
 
-**Description:** Microsoft Research model for table detection and structure recognition in document images. Two-stage pipeline: detect tables, then parse internal structure into rows and columns.
+**Description:** Microsoft Research model (repository archived, last commit June 2024) for table detection and structure recognition in document images. Two-stage pipeline: detect tables, then parse internal structure into rows and columns.
 
 **Strengths:** State-of-the-art on PubTables-1M, handles borderless and complex tables, outputs structured cell data, integrates with document parsing pipelines.
 
@@ -290,21 +328,6 @@ Most OCR tools treat tables as flat text — losing row/column relationships ent
 ## ⚙️ OCR Pipelines & Tooling
 
 > Frameworks and utilities for building end-to-end document processing pipelines.
-
----
-
-### Chandra
-
-| Field | Detail |
-|---|---|
-| **Link** | [github.com/datalab-to/chandra](https://github.com/datalab-to/chandra) |
-| **Type** | OCR Pipeline / Semantic Extraction |
-| **License** | Open Source |
-| **Output** | Structured semantic output |
-
-**Description:** Pipeline framework that combines OCR with semantic understanding — extracts not just text but entities, relationships, and structured data from document images.
-
-**Strengths:** Semantic-first extraction, modular pipeline design, reduces post-processing overhead.
 
 ---
 
@@ -327,17 +350,17 @@ Most OCR tools treat tables as flat text — losing row/column relationships ent
 
 ---
 
-### olmOCR-bench
+### olmOCR / olmOCR-Bench
 
 | Field | Detail |
 |---|---|
 | **GitHub** | [github.com/allenai/olmocr](https://github.com/allenai/olmocr) |
-| **Model (HF)** | [huggingface.co/allenai/olmOCR-7B-0225-preview](https://huggingface.co/allenai/olmOCR-7B-0225-preview) |
+| **Model (HF)** | [huggingface.co/allenai/olmOCR-2-7B-1025](https://huggingface.co/allenai/olmOCR-2-7B-1025) |
 | **Type** | Benchmark / Dataset + Model |
 | **License** | Open Source (Apache 2.0) |
 | **Output** | Evaluation metrics, Markdown |
 
-**Description:** Allen AI's benchmark for evaluating OCR quality on academic and scientific documents. Includes olmOCR — a fine-tuned Qwen2-VL model and evaluation suite for measuring document conversion accuracy.
+**Description:** Allen AI's benchmark for evaluating OCR quality on academic and scientific documents. Includes olmOCR 2 (7B, trained with reinforcement learning, October 2025; 82.4 on olmOCR-Bench) and the evaluation suite for measuring document conversion accuracy.
 
 **Strengths:** Rigorous evaluation framework, PDF-to-Markdown quality scoring, covers diverse document types including multi-column and formula-heavy papers.
 
@@ -375,7 +398,7 @@ Most OCR tools treat tables as flat text — losing row/column relationships ent
 
 **Description:** Baidu's production OCR toolkit built on PaddlePaddle. Includes text detection, recognition, and document layout analysis (PP-Structure) for tables and complex pages.
 
-**Strengths:** Strong multilingual support (80+ languages), fast inference, PP-Structure adds layout analysis, widely used in Asian-language document processing.
+**Strengths:** Strong multilingual support (80+ languages), fast inference, PP-Structure adds layout analysis, widely used in Asian-language document processing. See also PaddleOCR-VL in the VLM section.
 
 ---
 
@@ -423,37 +446,19 @@ A mediocre pipeline using good routing beats the best single model.
 
 ## 🧠 Final Take
 
-OCR in 2025 is not a solved problem — it's a rapidly evolving field being redefined by vision-language models.
+OCR in 2026 is not a solved problem — it's a rapidly evolving field being redefined by vision-language models.
 
 The shift is from **text extraction** to **document intelligence**: understanding layout, preserving structure, and producing outputs that are immediately useful in downstream AI systems.
 
 Three principles define the winning approach:
 
-1. **Use VLM OCR as the foundation.** Models like Nougat, Donut, and LightOnOCR-2-1B outperform classical engines on any non-trivial document — not because they're newer, but because they understand documents rather than just reading pixels.
+1. **Use VLM OCR as the foundation.** Compact models like PaddleOCR-VL, MinerU2.5-Pro, GLM-OCR, and LightOnOCR outperform classical engines on any non-trivial document — not because they're newer, but because they understand documents rather than just reading pixels.
 
-2. **Build pipelines, not point solutions.** No model handles everything. Route table regions to TATR, formulas to Nougat, and use Docling or Unstructured to normalize the output. The pipeline is the product.
+2. **Build pipelines, not point solutions.** No model handles everything. Route table regions to TATR, formulas to a formula-capable VLM, and use Docling or Unstructured to normalize the output. The pipeline is the product.
 
 3. **Target RAG-ready output from the start.** The end goal is structured, chunked, retrievable content — not raw text. Design your extraction layer to output Markdown or JSON that flows directly into a vector store without post-processing hacks.
 
 The field is moving fast. The tools listed here represent the current frontier — and some will be obsolete within months. The architecture, however, will not.
-
----
-
-## 🚀 GitHub Positioning
-
-This repo occupies a specific niche: **VLM-native OCR for RAG engineers** — a space that is underserved by generic awesome lists.
-
-**Why it attracts stars:**
-- Covers the intersection of two fast-growing areas: document AI and RAG pipelines
-- Structured format with per-tool trade-off analysis saves hours of evaluation time
-- Reference architecture gives immediate mental model for system design
-- Updated as the space moves — not a static link dump
-
-**Who it's for:**
-- AI engineers building RAG or document intelligence systems
-- ML engineers evaluating OCR stacks for production use
-- Researchers benchmarking document understanding models
-- Builders looking for the fastest path from PDF to structured output
 
 ---
 
