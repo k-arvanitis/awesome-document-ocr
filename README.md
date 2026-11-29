@@ -439,6 +439,7 @@ Most OCR tools treat tables as flat text — losing row/column relationships ent
 **Description:** Allen AI's benchmark for evaluating OCR quality on academic and scientific documents. Includes olmOCR 2 (7B, trained with reinforcement learning, October 2025; 82.4 on olmOCR-Bench) and the evaluation suite for measuring document conversion accuracy.
 
 **Strengths:** Rigorous evaluation framework, PDF-to-Markdown quality scoring, covers diverse document types including multi-column and formula-heavy papers.
+
 ---
 
 ### OmniDocBench
