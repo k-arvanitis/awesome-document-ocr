@@ -115,7 +115,7 @@ RAG System             ← vector store, retrieval, generation
 
 | Field | Detail |
 |---|---|
-| **Link** | [huggingface.co/lightonai/LightOn-OCR-2-1B](https://huggingface.co/lightonai/LightOn-OCR-2-1B) |
+| **Link** | [huggingface.co/lightonai/LightOnOCR-2-1B](https://huggingface.co/lightonai/LightOnOCR-2-1B) |
 | **Type** | VLM OCR |
 | **License** | Open Weights |
 | **Output** | Markdown |
@@ -142,6 +142,70 @@ RAG System             ← vector store, retrieval, generation
 **Strengths:** End-to-end document parsing (tables, formulas, complex layouts) in one model, multilingual, no separate OCR engine required.
 
 **Update:** [dots.mocr](https://github.com/studio-dots-ai/dots.mocr) (MIT, 3B) extends it to multimodal parsing beyond documents.
+
+---
+
+### PaddleOCR-VL
+
+| Field | Detail |
+|---|---|
+| **Link** | [github.com/PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) |
+| **Model (HF)** | [huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) |
+| **Type** | VLM OCR |
+| **License** | Open Source (Apache 2.0) |
+| **Output** | Markdown, JSON |
+
+**Description:** Baidu's 0.9B-parameter document-parsing VLM, pairing layout analysis with a vision-language recognizer ([paper](https://arxiv.org/abs/2510.14528)). Original release October 2025; v1.5 (January 2026) and v1.6 (May 2026) followed.
+
+**Strengths:** Multilingual, compact, consistently near the top of OmniDocBench.
+
+---
+
+### MinerU2.5-Pro
+
+| Field | Detail |
+|---|---|
+| **Link** | [github.com/opendatalab/MinerU](https://github.com/opendatalab/MinerU) |
+| **Model (HF)** | [huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B](https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B) |
+| **Type** | VLM OCR / Document Parser |
+| **License** | Open Weights (Apache 2.0 for Pro-2605; earlier MinerU2.5-2509 weights are AGPL-3.0); repo uses a custom license, check before commercial use |
+| **Output** | Markdown, JSON |
+
+**Description:** OpenDataLab's 1.2B-parameter document parsing model and the toolkit around it (PDF-to-Markdown, tables, formulas, OCR).
+
+**Strengths:** Compact, accurate on tables and formulas, actively released.
+
+---
+
+### DeepSeek-OCR
+
+| Field | Detail |
+|---|---|
+| **Link** | [github.com/deepseek-ai/DeepSeek-OCR](https://github.com/deepseek-ai/DeepSeek-OCR) |
+| **Model (HF)** | [huggingface.co/deepseek-ai/DeepSeek-OCR-2](https://huggingface.co/deepseek-ai/DeepSeek-OCR-2) |
+| **Type** | VLM OCR |
+| **License** | Open Source (MIT for v1, Apache 2.0 for v2) |
+| **Output** | Markdown |
+
+**Description:** DeepSeek's OCR VLM built around compressing page images into few vision tokens. v1 released October 2025, v2 January 2026.
+
+**Strengths:** High throughput per page, suited to bulk batch conversion.
+
+---
+
+### HunyuanOCR
+
+| Field | Detail |
+|---|---|
+| **Link** | [github.com/Tencent-Hunyuan/HunyuanOCR](https://github.com/Tencent-Hunyuan/HunyuanOCR) |
+| **Model (HF)** | [huggingface.co/tencent/HunyuanOCR](https://huggingface.co/tencent/HunyuanOCR) |
+| **Type** | VLM OCR |
+| **License** | Open Weights (Tencent Hunyuan Community License, not OSI-approved) |
+| **Output** | Markdown, structured text |
+
+**Description:** Tencent's lightweight end-to-end OCR VLM. v1.0 released November 2025; v1.5 (July 2026) adds speculative decoding and llama.cpp deployment.
+
+**Strengths:** End-to-end parsing, text-image translation, local deployment. Check the license terms before commercial use.
 
 ---
 
@@ -218,6 +282,18 @@ RAG System             ← vector store, retrieval, generation
 **Description:** Google Research model pretrained to parse visually-situated language — charts, UI screenshots, scientific figures, and document images.
 
 **Strengths:** Handles non-standard document elements (charts, diagrams, infographics), strong on structured visual reasoning tasks.
+
+---
+
+### Watch List
+
+> Recent models that appear on the OmniDocBench leaderboard. Entries here have been checked for weights and license but not benchmarked by this list.
+
+| Model | Weights | License |
+|---|---|---|
+| OvisOCR3 (0.85B, Oct 2026) | [ATH-MaaS/OvisOCR3](https://huggingface.co/ATH-MaaS/OvisOCR3) | Apache 2.0 |
+| TeleOCR (1.4B, Aug 2026) | [XingChen-AGI/TeleOCR](https://huggingface.co/XingChen-AGI/TeleOCR) | Apache 2.0 |
+| Youtu-Parsing-Omni (5B, Oct 2026) | [tencent/Youtu-Parsing-Omni](https://huggingface.co/tencent/Youtu-Parsing-Omni) | Custom |
 
 ---
 
@@ -363,6 +439,20 @@ Most OCR tools treat tables as flat text — losing row/column relationships ent
 **Description:** Allen AI's benchmark for evaluating OCR quality on academic and scientific documents. Includes olmOCR 2 (7B, trained with reinforcement learning, October 2025; 82.4 on olmOCR-Bench) and the evaluation suite for measuring document conversion accuracy.
 
 **Strengths:** Rigorous evaluation framework, PDF-to-Markdown quality scoring, covers diverse document types including multi-column and formula-heavy papers.
+---
+
+### OmniDocBench
+
+| Field | Detail |
+|---|---|
+| **GitHub** | [github.com/opendatalab/OmniDocBench](https://github.com/opendatalab/OmniDocBench) |
+| **Type** | Benchmark / Dataset |
+| **License** | Open Source (Apache 2.0) |
+| **Output** | Edit distance, table TEDS, formula CDM |
+
+**Description:** Benchmark of 1,651 PDF pages across 10 document types, scoring text, tables, formulas, and reading order. Currently v1.7 (April 2026) with a public leaderboard.
+
+**Strengths:** Most widely cited benchmark for document parsing. Top models cluster within 1–2 points, and a May 2026 paper ([PureDocBench](https://arxiv.org/abs/2605.07492)) argues it is saturated and possibly contaminated, so treat small gaps as noise.
 
 ---
 
