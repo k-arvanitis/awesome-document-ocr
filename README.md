@@ -1,4 +1,4 @@
-Awesome Document OCR [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) ![Last Updated](https://img.shields.io/github/last-commit/k-arvanitis/awesome-document-ocr)
+# Awesome Document OCR [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) ![Last Updated](https://img.shields.io/github/last-commit/k-arvanitis/awesome-document-ocr)
 
 > A curated list of modern OCR and document understanding systems — from classical baselines to VLM-powered pipelines, with a focus on RAG-ready structured output.
 >
