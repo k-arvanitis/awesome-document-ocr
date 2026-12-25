@@ -1,4 +1,3 @@
-#
 Awesome Document OCR [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) ![Last Updated](https://img.shields.io/github/last-commit/k-arvanitis/awesome-document-ocr)
 
 > A curated list of modern OCR and document understanding systems — from classical baselines to VLM-powered pipelines, with a focus on RAG-ready structured output.
@@ -451,6 +450,7 @@ Most OCR tools treat tables as flat text — losing row/column relationships ent
 **Description:** OCR API and web tool for extracting burned-in subtitles and on-screen text from video frames (SRT/WebVTT) and batch-processing up to 1,000 images/screenshots (XLSX/JSONL), with a local stdio MCP server. REST API base URL: `https://ocr.neulume.ai/api/v1`.
 
 **Strengths:** Video hard-subtitle extraction with timed subtitle export, batch image OCR up to 1,000 files per batch, spreadsheet/JSONL export, MCP integration for agents.
+
 ---
 
 ## 📚 Benchmarks & Datasets
